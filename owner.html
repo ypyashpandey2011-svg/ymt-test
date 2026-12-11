@@ -12522,54 +12522,51 @@ body.dark-mode .kd-box { background: #1e293b; border-color: #334155; }
     new MutationObserver(checkDriveMissAndFetchFirebase).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
-<!-- ================= /ALL-IN-ONE BILTY KUNDALI MODULE ================= -->
-
 <!-- ================= 📱 PHASE 2: LOCKED MOBILE SHELL & BACK GESTURES ================= -->
 <style>
 /* Sirf Mobile (<= 768px) — Desktop 100% Untouched */
 @media (max-width: 768px) {
-    html, body {
+    html, body:not(.pm) {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 100% !important;
+        overflow: visible !important;
+        display: block !important;
         overscroll-behavior-y: none !important;
-        overscroll-behavior-x: none !important;
-        overflow-x: hidden !important;
-        touch-action: manipulation;
         -webkit-text-size-adjust: 100%;
-        min-height: 100dvh !important;
     }
 
     body:not(.pm) .hdr {
-        padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
         position: sticky !important;
         top: 0;
         z-index: 990 !important;
+        padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
     }
 
     body:not(.pm) .main {
-        overflow-x: hidden !important;
-        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: visible !important;
+        overflow-x: clip !important;
+        padding-bottom: calc(95px + env(safe-area-inset-bottom, 0px)) !important;
     }
 
     body:not(.pm) .nav {
         padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-        touch-action: manipulation;
         user-select: none;
         -webkit-user-select: none;
     }
 
-    /* 🚫 Input focus par iPhone/Android ka auto-zoom band */
+    /* 🚫 Input focus par auto-zoom band */
     input:not([type="checkbox"]):not([type="radio"]),
     select,
     textarea {
         font-size: 16px !important;
     }
 
-    /* ⌨️ Keyboard khulte hi bottom nav hide (screen dabegi nahi) */
-    body.kb-open .nav {
-        display: none !important;
-    }
-    body.kb-open .main {
-        padding-bottom: 24px !important;
-    }
+    /* ⌨️ Keyboard khulte hi bottom nav hide */
+    body.kb-open .nav { display: none !important; }
+    body.kb-open .main { padding-bottom: 24px !important; }
 
     /* ✨ Native screen slide-in animation */
     .w.a {
@@ -12582,7 +12579,6 @@ body.dark-mode .kd-box { background: #1e293b; border-color: #334155; }
 
     /* 👆 Buttons par crisp tap feel */
     button, .dash-btn, .nav b, .cbm-tab, .st-chip {
-        touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
     }
 }
