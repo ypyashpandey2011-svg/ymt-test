@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"><title>Staff Operations Portal - Yash Manas</title>
 <!-- PWA & App Icons -->
@@ -107,7 +107,14 @@ tr:hover { background: #f8fafc; }
 
 .pm #prt { display: block !important; width: 100%; color: #000; height: auto !important; min-height: auto !important; overflow: hidden !important; background: #fff; margin: 0 !important; padding: 0 !important; }
 
-<style>
+/* 🚀 MOBILE 60FPS GPU BOOST (Sirf Phone) */
+@media (max-width: 768px) {
+    .dash-card, .sec, .crd, .w { box-shadow: none !important; }
+    .l-box, #cloudStatus { backdrop-filter: none !important; }
+    .gap-vip, .gap-monthly, .gap-losing { animation: none !important; }
+    .main, #b.w.a, #ulc.w.a { -webkit-overflow-scrolling: touch; }
+}
+
 /* 🌙 PREMIUM DARK MODE THEME */
 body.dark-mode { --bg: #020617; --card: #0f172a; --text: #f8fafc; --border: #1e293b; }
 body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background: #020617 !important; color: #f8fafc !important; border-color: #334155 !important; }
@@ -469,6 +476,20 @@ body.dark-mode .l10-chip { background: #1e293b; border-color: #475569; color: #f
 }
 body.dark-mode #packHintBanner { background: rgba(245,158,11,0.18); color: #fde68a; }
 
+/* Fuel & Attendance Popup */
+#flPopupBackdrop {
+  display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.78);
+  z-index: 99984;
+}
+#fl.fl-as-popup {
+  display: block !important; position: fixed !important;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 95%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+  z-index: 99985 !important; margin: 0 !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5) !important;
+  border: 2px solid #0f766e !important;
+}
+
 /* Daily Pack Modal */
 #dailyPackModal {
   display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.82);
@@ -628,10 +649,12 @@ body.dark-mode .bf-item-grid { background: #0f172a; border-color: #334155; }
 
 </style>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js">// ==========================================
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script>
+// ==========================================
 // DARK MODE LOGIC
 // ==========================================
 function toggleTheme() {
@@ -656,9 +679,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 });
-
-// YAHAN AAPKA SCRIPT TAG BAND HONA CHAHIYE
 </script>
+</head>
+<body>
 <!-- 🔔 STAFF NOTIFICATION POPUP MODAL -->
     <div id="taskModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,0.85);z-index:100000;align-items:center;justify-content:center;padding:15px;box-sizing:border-box;">
         <div style="background:#fff;border-radius:10px;width:100%;max-width:400px;overflow:hidden;position:relative;box-shadow:0 10px 25px rgba(0,0,0,0.5);">
@@ -679,9 +702,6 @@ document.addEventListener('DOMContentLoaded', function() {
     <audio id="alarmSound" loop preload="auto">
         <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
     </audio>
-
-</head>
-<body>
 
 <script>
     function triggerTopUpdate() {
@@ -860,7 +880,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="grid-cards" style="margin-bottom:16px;">
                 <div onclick="sW('fl')" style="background: linear-gradient(135deg, #78350f 0%, #451a03 100%); color: white; padding: 18px 14px; border-radius: 12px; cursor:pointer; position:relative; overflow:hidden; min-height:65px; box-shadow:0 4px 10px rgba(120,53,15,0.3); transition:0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
                     <div style="background:rgba(255,255,255,0.1); width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:18px;">⛽</div>
-                    <div style="font-size: 12px; font-weight: 800; letter-spacing:0.3px;">Fuel / Trip Exp</div>
+                    <div style="font-size: 12px; font-weight: 800; letter-spacing:0.3px;">Fuel &amp; Staff Attendance</div>
                 </div>
                 
                 <div onclick="sW('cb')" style="background: linear-gradient(135deg, #065f46 0%, #022c22 100%); color: white; padding: 18px 14px; border-radius: 12px; cursor:pointer; position:relative; overflow:hidden; min-height:65px; box-shadow:0 4px 10px rgba(6,95,70,0.3); transition:0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='none'">
@@ -1017,6 +1037,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                 <button type="button" class="btn b-i" style="width:auto;padding:4px 9px;font-size:11px;" onclick="saveBiltyDraft()">📌 Draft</button>
                 <button type="button" class="btn b-r" style="width:auto;padding:4px 9px;font-size:11px;" onclick="openQuickOxModal()" title="Quick Daily OPEX (Alt+X)">📉 OPEX</button>
+                <button type="button" class="btn" style="background:#b45309;width:auto;padding:4px 9px;font-size:11px;" onclick="openQuickFlAttModal('fuel')" title="Fuel & Staff Attendance (Alt+F)">⛽ Fuel/Att</button>
                 <button type="button" class="btn b-purp" style="width:auto;padding:4px 9px;font-size:11px;" onclick="openDailyPackModal()">📦 Daily Packs</button>
                 <button type="button" id="btnBulkMode" class="bulk-toggle-btn" style="padding:4px 9px;font-size:11px;" onclick="toggleBulkMode()">⚡ Bulk: OFF</button>
                 <button type="button" class="btn" style="background:#546e7a;width:auto;padding:4px 9px;font-size:11px;" onclick="sW('h')">Back</button>
@@ -1666,27 +1687,70 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
    
 
-  <!-- DATA ENTRY: FUEL -->
+  <!-- DATA ENTRY: FUEL & STAFF ATTENDANCE -->
     <div id="fl" class="w">
-        <div style="display:flex;justify-content:space-between;border-bottom:2px solid var(--emerald);padding-bottom:5px;margin-bottom:10px;">
-            <h3 style="color:var(--emerald);margin:0;font-size:13px;">⛽ Fuel & Trip Exp</h3>
-            <button class="btn" style="background:#546e7a;width:auto;padding:2px 8px;" onclick="sW('h')">Back</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--emerald);padding-bottom:6px;margin-bottom:10px;gap:6px;flex-wrap:wrap;">
+            <h3 style="color:var(--emerald);margin:0;font-size:13.5px;">⛽ Fuel &amp; 🧑‍💼 Staff Attendance</h3>
+            <button type="button" id="flCloseBtn" class="btn" style="background:#546e7a;width:auto;padding:4px 10px;" onclick="closeFlWindowOrPopup()">Back</button>        </div>
+
+        <div class="g2" style="margin-bottom:10px;gap:8px;">
+            <button type="button" id="flBtnFuel" class="btn b-g" style="padding:8px;" onclick="switchFlTab('fuel')">⛽ Fuel &amp; Trip Exp</button>
+            <button type="button" id="flBtnAtt" class="btn" style="background:#e2e8f0;color:#1e293b;padding:8px;" onclick="switchFlTab('att')">🧑‍💼 Staff Attendance</button>
         </div>
-        <div class="sec">
-            <div class="g3">
-                <div><label>Date</label><input type="date" id="exDt" onchange="rExp()"></div>
-                <div><label>Pump WhatsApp No. (Optional)</label><input type="text" id="pumpMob" placeholder="e.g. 9876543210"></div>
-                <div><label>Note (Optional - Manual)</label><input type="text" id="pumpNote" placeholder="Type note if needed..."></div>
+
+        <div id="flTabFuel">
+            <div class="sec">
+                <div class="g3">
+                    <div><label>Date</label><input type="date" id="exDt" onchange="rExp()"></div>
+                    <div><label>Pump WhatsApp No. (Optional)</label><input type="text" id="pumpMob" placeholder="e.g. 9876543210"></div>
+                    <div><label>Note (Optional - Manual)</label><input type="text" id="pumpNote" placeholder="Type note if needed..."></div>
+                </div>
+                <div style="overflow-x:auto; margin-top:8px;">
+                    <table>
+                        <thead><tr><th>Vehicle</th><th>Diesel(₹)</th><th>Bhatta(₹)</th><th>Other(₹)</th></tr></thead>
+                        <tbody id="exList"></tbody>
+                    </table>
+                </div>
+                <div class="g2" style="margin-top:8px; margin-bottom:0;">
+                    <button type="button" class="btn b-g" onclick="svExp()">💾 Save All Expenses</button>
+                    <button type="button" class="btn" style="background:#16a34a;" onclick="sendPumpWhatsApp()">💬 Send Fuel Slip to Pump (WA)</button>
+                </div>
             </div>
-            <div style="overflow-x:auto; margin-top:8px;">
-                <table>
-                    <thead><tr><th>Vehicle</th><th>Diesel(₹)</th><th>Bhatta(₹)</th><th>Other(₹)</th></tr></thead>
-                    <tbody id="exList"></tbody>
-                </table>
-            </div>
-            <div class="g2" style="margin-top:8px; margin-bottom:0;">
-                <button class="btn b-g" onclick="svExp()">💾 Save All Expenses</button>
-                <button class="btn" style="background:#16a34a;" onclick="sendPumpWhatsApp()">💬 Send Fuel Slip to Pump (WA)</button>
+        </div>
+
+        <div id="flTabAtt" style="display:none;">
+            <div class="sec">
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <div style="flex:1;min-width:150px;">
+                        <label>Attendance Date</label>
+                        <input type="date" id="roAttDt" onchange="loadRoAtt()">
+                    </div>
+                    <div id="roAttStatusBadge" style="font-size:11px;font-weight:800;padding:6px 10px;border-radius:6px;background:#e0f2fe;color:#0369a1;">
+                        ⏳ Loading...
+                    </div>
+                </div>
+
+                <div id="roAttLockMsg" style="display:none;background:#fee2e2;border:1.5px solid #ef4444;color:#b91c1c;padding:8px 10px;border-radius:6px;margin-bottom:8px;font-size:11.5px;font-weight:800;">
+                    🔒 Attendance Locked! Aap 1 baar change kar chuke hain. Ab sirf Owner change kar sakte hain.
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;">Staff / Driver</th>
+                                <th style="width:70px;text-align:center;">Role</th>
+                                <th style="text-align:center;min-width:170px;">Status (P / A / H / L)</th>
+                                <th style="width:95px;text-align:center;">Advance (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roAttBody"></tbody>
+                    </table>
+                </div>
+
+                <button type="button" id="roAttSaveBtn" class="btn b-g" style="margin-top:8px;padding:10px;font-size:12.5px;" onclick="saveRoAtt()">
+                    💾 Save Attendance
+                </button>
             </div>
         </div>
     </div>
@@ -2342,10 +2406,381 @@ const g=i=>document.getElementById(i), v=i=>g(i)?g(i).value.trim():'', sV=(i,vl)
 let D={s:[],c:[],v:[],d:[],i:[],ds:[],cp:{nm:"YASH TRANSPORT",ad:"H.O.: Old Bus Stand, Bilaspur",mb:"9406324015"},tc:["Goods at Owner's Risk", "Bilaspur Jurisdiction"],b:[],ch:[],ulc:[],tly:[],te:[],ox:[],cn:1001,ulcn:1,tlycn:1001};
 let it=[], ulcRows=[], eId=null; let lastDel = null;
 
-window.onload=()=>{ let t=new Date().toISOString().split('T')[0]; sV('bDt',t); sV('ulcDt',t); sV('exDt',t); sV('cbDt',t); sV('rgdF',t); sV('rgdT',t); sV('fS', 'Bilaspur'); sV('tS', 'Bhatapara'); sV('ulcFrom', 'Bilaspur'); sV('ulcDest', ''); setTimeout(uBno, 200);if(g('gtDt')) g('gtDt').value = new Date().toISOString().split('T')[0]; };
+window.onload=()=>{ let t=getISTDate(); sV('bDt',t); sV('ulcDt',t); sV('exDt',t); sV('cbDt',t); sV('rgdF',t); sV('rgdT',t); sV('fS', 'Bilaspur'); sV('tS', 'Bhatapara'); sV('ulcFrom', 'Bilaspur'); sV('ulcDest', ''); setTimeout(uBno, 200);if(g('gtDt')) g('gtDt').value = getISTDate(); };
 auth.onAuthStateChanged(u=>{ if(u){ g('loginSc').style.display='none'; g('cloudStatus').innerText='🟢 Online'; sSync(); initCbSync(); } else { g('loginSc').style.display='flex'; } });
 function doLogin(){ let em=v('lEmail').toLowerCase(), ps=v('lPass'); if(!em||!ps)return; if(!em.includes('@'))em+='@yash.com'; auth.signInWithEmailAndPassword(em,ps).catch(e=>{g('lErr').innerText='Error';g('lErr').style.display='block';}); }
 function tst(m){ let t=g('toast'); t.innerText=m; t.className="show"; setTimeout(()=>t.className="", 2000); }
+
+// =========================================================
+// 🧑‍💼 STAFF ATTENDANCE MODULE IN RO.HTML (1-TIME EDIT LOCK)
+// =========================================================
+window.roAttState = { dt: '', saveCount: 0, locked: false, map: {} };
+window.isFlPopupMode = false;
+
+function openQuickFlAttModal(defaultTab) {
+    let flEl = g('fl');
+    if (!flEl) return;
+    let bd = g('flPopupBackdrop');
+    if (!bd) {
+        bd = document.createElement('div');
+        bd.id = 'flPopupBackdrop';
+        document.body.appendChild(bd);
+    }
+    window.isFlPopupMode = true;
+    bd.style.display = 'block';
+    flEl.classList.add('fl-as-popup');
+    if (g('flCloseBtn')) {
+        g('flCloseBtn').innerText = '❌ Close';
+        g('flCloseBtn').style.background = '#e11d48';
+    }
+    switchFlTab(defaultTab || 'fuel');
+}
+
+function closeFlWindowOrPopup() {
+    let flEl = g('fl');
+    let bd = g('flPopupBackdrop');
+    if (window.isFlPopupMode) {
+        window.isFlPopupMode = false;
+        if (flEl) flEl.classList.remove('fl-as-popup');
+        if (bd) bd.style.display = 'none';
+        if (g('flCloseBtn')) {
+            g('flCloseBtn').innerText = 'Back';
+            g('flCloseBtn').style.background = '#546e7a';
+        }
+    } else {
+        sW('h');
+    }
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.altKey && e.key.toLowerCase() === 'f' && g('b') && g('b').classList.contains('a')) {
+        e.preventDefault();
+        openQuickFlAttModal('fuel');
+    } else if (e.key === 'Escape' && window.isFlPopupMode) {
+        closeFlWindowOrPopup();
+    }
+});
+
+function attachOxPopupStayOpenGuard() {
+    let candidates = Array.from(document.querySelectorAll('div[id*="ox" i], div[id*="Ox"], div[id*="OPEX"]')).filter(el => {
+        if (el.id === 'ox' || el.id === 'oxMasterBox') return false;
+        let st = getComputedStyle(el);
+        return st.position === 'fixed' && st.display !== 'none';
+    });
+    let modal = g('quickOxModal') || candidates[0];
+    if (!modal) return;
+
+    modal.dataset.ymtAllowClose = '0';
+    if (modal.dataset.ymtGuarded === '1') return;
+    modal.dataset.ymtGuarded = '1';
+
+    modal.addEventListener('click', function(e) {
+        let btn = e.target.closest('button, span');
+        if (!btn) return;
+        let txt = (btn.innerText || '').trim().toLowerCase();
+        let oc = (btn.getAttribute('onclick') || '').toLowerCase();
+        if (txt.includes('❌') || txt.includes('✕') || txt === 'x' || txt.includes('close') || oc.includes('close') || oc.includes('none')) {
+            modal.dataset.ymtAllowClose = '1';
+        }
+    }, true);
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && getComputedStyle(modal).display !== 'none') {
+            modal.dataset.ymtAllowClose = '1';
+        }
+    });
+
+    new MutationObserver(function() {
+        if (getComputedStyle(modal).display === 'none') {
+            if (modal.dataset.ymtAllowClose === '1') {
+                modal.dataset.ymtAllowClose = '0';
+            } else {
+                modal.style.display = 'flex';
+            }
+        }
+    }).observe(modal, { attributes: true, attributeFilter: ['style', 'class'] });
+}
+
+document.addEventListener('click', function(e) {
+    let btn = e.target.closest('button');
+    if (btn && (btn.getAttribute('onclick') || '').includes('openQuickOxModal')) {
+        setTimeout(attachOxPopupStayOpenGuard, 60);
+    }
+}, true);
+
+document.addEventListener('keydown', function(e) {
+    if (e.altKey && e.key.toLowerCase() === 'x') {
+        setTimeout(attachOxPopupStayOpenGuard, 80);
+    }
+});
+
+function switchFlTab(tab) {
+    let isAtt = (tab === 'att');
+    if (g('flTabFuel')) g('flTabFuel').style.display = isAtt ? 'none' : 'block';
+    if (g('flTabAtt')) g('flTabAtt').style.display = isAtt ? 'block' : 'none';
+
+    if (g('flBtnFuel')) {
+        g('flBtnFuel').className = isAtt ? 'btn' : 'btn b-g';
+        g('flBtnFuel').style.background = isAtt ? '#e2e8f0' : '';
+        g('flBtnFuel').style.color = isAtt ? '#1e293b' : '#fff';
+    }
+    if (g('flBtnAtt')) {
+        g('flBtnAtt').className = isAtt ? 'btn b-g' : 'btn';
+        g('flBtnAtt').style.background = isAtt ? '' : '#e2e8f0';
+        g('flBtnAtt').style.color = isAtt ? '#fff' : '#1e293b';
+    }
+
+    if (isAtt) {
+        if (!v('roAttDt')) sV('roAttDt', typeof getISTDate === 'function' ? getISTDate(0) : getISTDate());
+        loadRoAtt();
+    } else if (typeof rExp === 'function') {
+        rExp();
+    }
+}
+
+function getRoActiveWorkers() {
+    let list = [];
+    let seen = new Set();
+
+    (D.stf || []).forEach(w => {
+        if (!w || w.inactive || w.active === false) return;
+        let nm = (typeof w === 'string' ? w : (w.n || '')).trim();
+        if (!nm || seen.has(nm.toUpperCase())) return;
+        seen.add(nm.toUpperCase());
+        list.push({ nm, ty: w.ty || 'Staff' });
+    });
+
+    (D.d || []).forEach(w => {
+        if (!w || w.inactive || w.active === false) return;
+        let nm = (typeof w === 'string' ? w : (w.n || '')).trim();
+        if (!nm || seen.has(nm.toUpperCase())) return;
+        seen.add(nm.toUpperCase());
+        list.push({ nm, ty: 'Driver' });
+    });
+
+    return list.sort((a, b) => a.nm.localeCompare(b.nm));
+}
+
+async function loadRoAtt() {
+    let dt = v('roAttDt') || (typeof getISTDate === 'function' ? getISTDate(0) : getISTDate());
+    sV('roAttDt', dt);
+
+    window.roAttState = { dt, saveCount: 0, locked: false, map: {} };
+    if (g('roAttStatusBadge')) {
+        g('roAttStatusBadge').innerText = '⏳ Checking...';
+        g('roAttStatusBadge').style.background = '#e0f2fe';
+        g('roAttStatusBadge').style.color = '#0369a1';
+    }
+
+    try {
+        let localDoc = JSON.parse(localStorage.getItem('YMT_RO_ATT_' + dt) || 'null');
+        if (localDoc) applyRoAttDoc(localDoc);
+    } catch (e) {}
+
+    try {
+        let snap = await db.collection('staff_attendance').doc(dt).get();
+        if (snap.exists) {
+            let data = snap.data();
+            applyRoAttDoc(data);
+            try { localStorage.setItem('YMT_RO_ATT_' + dt, JSON.stringify(data)); } catch (e) {}
+        }
+    } catch (e) {
+        console.warn('Attendance Load:', e);
+    }
+
+    renderRoAttTable();
+}
+
+function applyRoAttDoc(doc) {
+    if (!doc) return;
+    window.roAttState.saveCount = parseInt(doc.saveCount, 10) || 0;
+    window.roAttState.locked = !!doc.locked || window.roAttState.saveCount >= 2;
+    let map = {};
+    (doc.records || []).forEach(r => {
+        if (r && r.nm) map[r.nm.trim().toUpperCase()] = { st: r.st || 'P', adv: parseFloat(r.adv) || 0 };
+    });
+    window.roAttState.map = map;
+}
+
+function setRoAttStatus(idx, stVal) {
+    if (window.roAttState.locked) return;
+    let workers = getRoActiveWorkers();
+    let w = workers[idx];
+    if (!w) return;
+    let key = w.nm.toUpperCase();
+    if (!window.roAttState.map[key]) window.roAttState.map[key] = { st: 'P', adv: 0 };
+    window.roAttState.map[key].st = stVal;
+    renderRoAttTable();
+}
+
+function setRoAttAdv(idx, val) {
+    if (window.roAttState.locked) return;
+    let workers = getRoActiveWorkers();
+    let w = workers[idx];
+    if (!w) return;
+    let key = w.nm.toUpperCase();
+    if (!window.roAttState.map[key]) window.roAttState.map[key] = { st: 'P', adv: 0 };
+    window.roAttState.map[key].adv = parseFloat(val) || 0;
+}
+
+function renderRoAttTable() {
+    let workers = getRoActiveWorkers();
+    let st = window.roAttState;
+    let isLocked = st.locked;
+
+    let badge = g('roAttStatusBadge');
+    let lockMsg = g('roAttLockMsg');
+    let saveBtn = g('roAttSaveBtn');
+
+    if (lockMsg) lockMsg.style.display = isLocked ? 'block' : 'none';
+
+    if (badge) {
+        if (isLocked) {
+            badge.innerText = '🔒 LOCKED (Change Limit Over)';
+            badge.style.background = '#fee2e2';
+            badge.style.color = '#b91c1c';
+        } else if (st.saveCount === 1) {
+            badge.innerText = '✏️ Saved (Sirf 1 Change Baaki Hai)';
+            badge.style.background = '#fef3c7';
+            badge.style.color = '#92400e';
+        } else {
+            badge.innerText = '🟢 New Entry (Not Saved)';
+            badge.style.background = '#dcfce7';
+            badge.style.color = '#15803d';
+        }
+    }
+
+    if (saveBtn) {
+        saveBtn.disabled = isLocked;
+        if (isLocked) {
+            saveBtn.innerText = '🔒 Locked — Sirf Owner Change Kar Sakte Hain';
+            saveBtn.style.background = '#64748b';
+        } else if (st.saveCount === 1) {
+            saveBtn.innerText = '✏️ Update Attendance (Akhiri / Final Change)';
+            saveBtn.style.background = 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)';
+        } else {
+            saveBtn.innerText = '💾 Save Attendance';
+            saveBtn.style.background = '';
+        }
+    }
+
+    let tbody = g('roAttBody');
+    if (!tbody) return;
+
+    if (workers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:18px;color:#64748b;font-weight:bold;">Koi active staff/driver nahi mila. Owner app me workers add karein.</td></tr>';
+        return;
+    }
+
+    const opts = [
+        { k: 'P', bg: '#16a34a' },
+        { k: 'A', bg: '#e11d48' },
+        { k: 'H', bg: '#d97706' },
+        { k: 'L', bg: '#2563eb' }
+    ];
+
+    tbody.innerHTML = workers.map((w, i) => {
+        let cur = st.map[w.nm.toUpperCase()] || { st: 'P', adv: 0 };
+        let btns = opts.map(o => {
+            let active = (cur.st === o.k);
+            return `<button type="button" ${isLocked ? 'disabled' : ''} onclick="setRoAttStatus(${i}, '${o.k}')"
+                style="width:34px;height:28px;border-radius:5px;border:1px solid ${active ? o.bg : '#cbd5e1'};background:${active ? o.bg : '#f8fafc'};color:${active ? '#fff' : '#334155'};font-weight:900;font-size:11px;cursor:${isLocked ? 'not-allowed' : 'pointer'};">
+                ${o.k}
+            </button>`;
+        }).join('');
+
+        return `<tr>
+            <td style="text-align:left;font-weight:800;">${w.nm}</td>
+            <td style="text-align:center;"><span style="font-size:10px;background:#f1f5f9;padding:2px 6px;border-radius:4px;font-weight:700;">${w.ty}</span></td>
+            <td style="text-align:center;"><div style="display:flex;gap:4px;justify-content:center;">${btns}</div></td>
+            <td style="text-align:center;">
+                <input type="number" min="0" value="${cur.adv || 0}" ${isLocked ? 'disabled' : ''}
+                    oninput="setRoAttAdv(${i}, this.value)"
+                    style="width:76px;height:28px;text-align:center;font-weight:800;">
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+async function saveRoAtt() {
+    if (!navigator.onLine) return alert('⚠️ Internet band hai! Attendance save karne ke liye internet chalu karein.');
+    let st = window.roAttState;
+    let dt = v('roAttDt');
+    if (!dt) return alert('Date select karein!');
+
+    try {
+        let liveSnap = await db.collection('staff_attendance').doc(dt).get();
+        if (liveSnap.exists) {
+            let liveCount = parseInt(liveSnap.data().saveCount, 10) || 0;
+            if (liveSnap.data().locked || liveCount >= 2) {
+                applyRoAttDoc(liveSnap.data());
+                renderRoAttTable();
+                return alert('🔒 Yeh attendance pehle hi lock ho chuki hai!');
+            }
+            st.saveCount = liveCount;
+        }
+    } catch (e) {}
+
+    if (st.saveCount === 1) {
+        let ok = confirm('⚠️ FINAL CHANGE WARNING!\n\nYeh aapka akhiri (1st & Last) change hai.\nSave karne ke baad is date ki attendance LOCK ho jayegi aur dubara edit nahi hogi.\n\nKya aap final save karna chahte hain?');
+        if (!ok) return;
+    }
+
+    let workers = getRoActiveWorkers();
+    if (workers.length === 0) return alert('Koi worker nahi hai!');
+
+    let records = workers.map(w => {
+        let cur = st.map[w.nm.toUpperCase()] || { st: 'P', adv: 0 };
+        return {
+            id: `${dt}_${w.nm}`,
+            dt: dt,
+            nm: w.nm,
+            ty: w.ty,
+            st: cur.st || 'P',
+            adv: parseFloat(cur.adv) || 0
+        };
+    });
+
+    let nextCount = st.saveCount + 1;
+    let isNowLocked = nextCount >= 2;
+    let staffEmail = (auth && auth.currentUser && auth.currentUser.email) ? auth.currentUser.email : 'RO Staff';
+
+    let payload = {
+        dt: dt,
+        saveCount: nextCount,
+        locked: isNowLocked,
+        records: records,
+        updatedBy: staffEmail,
+        ts: new Date().toISOString()
+    };
+
+    try {
+        await db.collection('staff_attendance').doc(dt).set(payload, { merge: true });
+        try { localStorage.setItem('YMT_RO_ATT_' + dt, JSON.stringify(payload)); } catch (e) {}
+
+        if (typeof sendBackupToDrive === 'function') {
+            sendBackupToDrive({ no: 'ATT_' + dt, docType: 'ATT_PACK', dt: dt, records: records });
+        }
+
+        if (typeof logROActivity === 'function') {
+            let pCount = records.filter(r => r.st === 'P').length;
+            let aCount = records.filter(r => r.st === 'A').length;
+            logROActivity(
+                nextCount === 1 ? 'STAFF_ATTENDANCE_SAVE' : 'STAFF_ATTENDANCE_FINAL_EDIT',
+                `Date: ${dt} | P: ${pCount}, A: ${aCount} | Total: ${records.length}${isNowLocked ? ' [LOCKED]' : ''}`
+            );
+        }
+
+        applyRoAttDoc(payload);
+        renderRoAttTable();
+        tst(isNowLocked ? '🔒 Final Attendance Saved & Locked!' : '✅ Attendance Saved! (1 Edit Chance Baaki Hai)');
+    } catch (err) {
+        alert('Save Error: ' + err.message);
+    }
+}
+
+
+
 function sW(id){ 
     // 1. Pehle saare pages aur active tabs hide karo (UI transition fast karne ke liye)
     document.querySelectorAll('.w').forEach(x=>x.classList.remove('a')); 
@@ -2509,17 +2944,26 @@ const normalizeBiltySafely = (data, id) => {
 };
 
 const updateBiltyUI = () => {
-    D.b = Array.from(biltyMap.values()).filter(Boolean).sort((a,b) => new Date(b.ts||b.dt||0) - new Date(a.ts||a.dt||0));
+    clearTimeout(window._ymtUiTmr);
+    window._ymtUiTmr = setTimeout(_runBiltyUIRender, 140);
+};
+
+const _runBiltyUIRender = () => {
+    D.b = Array.from(biltyMap.values()).filter(Boolean).sort((a, b) => {
+        let sa = a.ts || a.dt || '';
+        let sb = b.ts || b.dt || '';
+        return sb > sa ? 1 : (sb < sa ? -1 : 0);
+    });
     if (typeof _dpSuggCache !== 'undefined') _dpSuggCache = null;
 
     clearTimeout(window._ymtCacheSaveTmr);
     window._ymtCacheSaveTmr = setTimeout(() => {
-        try { localStorage.setItem('YMT_BILTY_CACHE', JSON.stringify(D.b)); } catch(e){
+        try { localStorage.setItem('YMT_BILTY_CACHE', JSON.stringify(D.b.slice(0, 1500))); } catch(e){
             if (e.name === 'QuotaExceededError') {
-                localStorage.setItem('YMT_BILTY_CACHE', JSON.stringify(D.b.slice(0, 1000)));
+                localStorage.setItem('YMT_BILTY_CACHE', JSON.stringify(D.b.slice(0, 800)));
             }
         }
-    }, 80);
+    }, 1200);
 
     if(g('g') && g('g').classList.contains('a')) rG(); 
     if(g('gt') && g('gt').classList.contains('a')) rGT(); 
@@ -2758,7 +3202,7 @@ try { D.te = JSON.parse(localStorage.getItem('YMT_TE_CACHE') || '[]'); } catch(e
         updateBiltyUI();
     } catch(e){}
 
-    loadMasterDataFromDrive(true);
+    setTimeout(() => loadMasterDataFromDrive(true), 2500);
 
     try {
         let localMaster = localStorage.getItem('YMT_CONFIG_V150');
@@ -2774,7 +3218,7 @@ try { D.te = JSON.parse(localStorage.getItem('YMT_TE_CACHE') || '[]'); } catch(e
     db.collection('config').doc('master').onSnapshot(d => {
         if(d.exists) {
             let m = d.data();
-            ['s','c','v','d','i','ds','rt','bilPty'].forEach(k => D[k] = m[k] || []);
+            ['s','c','v','d','i','ds','rt','bilPty','stf','wages'].forEach(k => D[k] = m[k] || []);
 
 if (m.dailyGaadi) { D.dailyGaadi = m.dailyGaadi; if (typeof window.onDailyGaadiCloudSync === 'function') window.onDailyGaadiCloudSync(m.dailyGaadi); }
             
@@ -4147,7 +4591,7 @@ async function generateDailyPackBilties(act) {
         let suggs = buildAutoSuggestedPacks();
         let meta = saved[dpActiveSender] || suggs[dpActiveSender] || { sender: dpActiveSender, sm: '', sg: '' };
         let sn = typeof toTitleCase === 'function' ? toTitleCase(meta.sender) : meta.sender;
-        let todayDt = v('bDt') || new Date().toISOString().split('T')[0];
+        let todayDt = v('bDt') || getISTDate();
         let fromSt = v('fS') || 'Bilaspur';
         let createdBilties = [];
 
@@ -4276,7 +4720,7 @@ var isArrowNavigating = false;
             box-shadow: 0 6px 18px rgba(0,0,0,0.22);
             max-height: 160px;
             overflow-y: auto;
-            z-index: 999999;
+            z-index: 2147483647;
             font-family: inherit;
         }
         .norm-drop-item {
@@ -4331,7 +4775,9 @@ var biltyFieldsConfig = {
         if (recObj && recObj.m && !v('ulcMob')) sV('ulcMob', recObj.m);
     }},
     ulcItm:  { type: null, next: 'ulcPlaced', after: function() {} },
-    ulcDest: { type: null, next: 'ulcMob',    after: function() {} }
+    ulcDest:   { type: null, next: 'ulcMob',    after: function() {} },
+    dtQuickVh: { type: null, next: 'dtQuickDr', after: function() {} },
+    dtQuickDr: { type: null, next: 'dtQuickDl', after: function() {} }
 };
 
 function getNormalDropBox() {
@@ -4350,9 +4796,9 @@ function getFieldOptionsList(id, filterText) {
 
     if (id === 'fS' || id === 'tS' || id === 'ubFs' || id === 'ubTs' || id === 'ulcDest') {
         raw = (D.s || []).map(function(x) { return typeof x === 'string' ? x : (x.n || ''); });
-    } else if (id === 'bVh' || id === 'ubVh' || id === 'ulcVh') {
+    } else if (id === 'bVh' || id === 'ubVh' || id === 'ulcVh' || id === 'dtQuickVh') {
         raw = (D.v || []).map(function(x) { return String(x || ''); });
-    } else if (id === 'ulcDr') {
+    } else if (id === 'ulcDr' || id === 'dtQuickDr') {
         raw = (D.d || []).map(function(x) { return typeof x === 'string' ? x : (x.n || ''); });
     } else if (id === 'sN' || id === 'ubSn') {
         var f = v(id === 'ubSn' ? 'ubFs' : 'fS').toLowerCase();
@@ -4480,9 +4926,12 @@ document.addEventListener('click', function(e) {
 });
 
 document.addEventListener('scroll', function(e) {
+    if (!activeDropInput) return;
+    var box = document.getElementById('normalWhiteDropdown');
+    if (!box || box.style.display === 'none') return;
     if (e.target && e.target.id === 'normalWhiteDropdown') return;
     closeNormalDropdown();
-}, true);
+}, { capture: true, passive: true });
 
 document.addEventListener('input', function(e) {
     if (isArrowNavigating) return;
@@ -4531,6 +4980,20 @@ document.addEventListener('keydown', function(e) {
     }
 
     if (e.key === 'Tab' && !e.shiftKey) {
+        // ⚡ Smart Skip: 1st item add hone ke baad agar Item box khali ho, toh Tab par seedha Invoice No.
+        if (id === 'iN' && !(target.value || '').trim() && dropHighlightIdx < 0 && Array.isArray(it) && it.length > 0) {
+            e.preventDefault();
+            closeNormalDropdown();
+            if (g('iNo')) { g('iNo').focus(); g('iNo').select(); }
+            return;
+        }
+        if (id === 'ubIn' && !(target.value || '').trim() && dropHighlightIdx < 0 && typeof ubItems !== 'undefined' && Array.isArray(ubItems) && ubItems.length > 0) {
+            e.preventDefault();
+            closeNormalDropdown();
+            if (g('ubIno')) { g('ubIno').focus(); g('ubIno').select(); }
+            return;
+        }
+
         if (isOpen && dropHighlightIdx >= 0 && dropItemsList[dropHighlightIdx]) {
             target.value = dropItemsList[dropHighlightIdx];
         }
@@ -5113,7 +5576,7 @@ function timeInputToMinutes(val) {
 }
 
 window.runOutageTimeFilter = function() {
-    let todayStr = new Date().toISOString().split('T')[0];
+    let todayStr = getISTDate();
     let todaysList = (D.b || []).filter(b => b.dt === todayStr);
 
     let fromMin = timeInputToMinutes(v('outageTimeFrom'));
@@ -5972,7 +6435,7 @@ function prtGT(act){
     if(bl.length === 0 && ex.length === 0) return alert("Kam se kam 1 item mein Loaded Count (+) badhayein ya Extra Goods add karein!");
     
     let liveRemarksArray = currentLiveData.remarks || [];
-    let dt = v('gtDt') || new Date().toISOString().split('T')[0];
+    let dt = v('gtDt') || getISTDate();
     let vh = (v('gtVh') || '').toUpperCase();
     
     let combinedForPrint = bl.map(b => ({no: b.no, rn: b.rn, lq: b.lq, it: b.it, sn: b.sn}));
@@ -6085,7 +6548,7 @@ function rePrintTly(tno, act) { let t = D.tly.find(x => x.tlyNo === tno); if(!t)
 function rePrintTlyToday(tno, act) {
     let t = D.tly.find(x => x.tlyNo === tno);
     if (!t) return;
-    let targetDt = t.dt || new Date().toISOString().split('T')[0];
+    let targetDt = t.dt || getISTDate();
 
     let todayItems = (t.items || []).filter(item => {
         if (item.no === 'NO-BILTY') return true;
@@ -6654,7 +7117,7 @@ function pC(act) {
         let cNo = "CH-" + targetCn;
         D.cn = targetCn + 1;
         
-        let dt = new Date().toISOString().split('T')[0];
+        let dt = getISTDate();
         let tq = calc.totQty || bl.reduce((a,b) => a + (b.remQ !== undefined ? parseInt(b.remQ) : parseInt(b.tq)), 0); 
         let tp = calc.totToPay !== undefined ? calc.totToPay : bl.reduce((a,b) => a + (b.bTy == 'TO PAY' ? parseFloat(b.ta||0) : 0), 0); 
         
@@ -7268,7 +7731,7 @@ function setUlcEntryMode(mode) {
     if (g('ulcBiltyFormWrap')) g('ulcBiltyFormWrap').style.display = isBilty ? 'block' : 'none';
 
     if (isBilty) {
-        sV('ubDt', v('ulcDt') || new Date().toISOString().split('T')[0]);
+        sV('ubDt', v('ulcDt') || getISTDate());
         sV('ubFs', v('ulcFrom') || 'Bilaspur');
         sV('ubVh', v('ulcVh') || '');
         if (v('ulcDest') && !v('ubTs')) sV('ubTs', v('ulcDest'));
@@ -7572,7 +8035,7 @@ async function svUlcBilty(act) {
         let tm = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
         let biltyObj = {
-            no, dt: v('ubDt') || v('ulcDt') || new Date().toISOString().split('T')[0], tm,
+            no, dt: v('ubDt') || v('ulcDt') || getISTDate(), tm,
             f, t, bVh: (v('ubVh') || v('ulcVh') || '').toUpperCase(),
             sn, sm: v('ubSm'), sg: v('ubSg'),
             rn, rm: v('ubRm'), rg: v('ubRg'),
@@ -7823,7 +8286,7 @@ function svExp() {
 }
 
 function sendPumpWhatsApp() {
-    let dt = v('exDt') || new Date().toISOString().split('T')[0];
+    let dt = v('exDt') || getISTDate();
     let formattedDt = dt.split('-').reverse().join('-');
     let pumpPhone = (v('pumpMob') || '').replace(/\D/g, '');
     if (pumpPhone.length === 10) pumpPhone = '91' + pumpPhone;
@@ -8853,7 +9316,7 @@ function recordToStationSummary() {
         return alert("⚠️ Kripya Station Summary mein record karne se pehle koi ek Station select karein!");
     }
 
-    let dt = v('cbDt') || new Date().toISOString().split('T')[0];
+    let dt = v('cbDt') || getISTDate();
     let hdr = window.cbAutoHeader || {};
     let safeCNo = hdr.cNo ? String(hdr.cNo).replace(/[^A-Z0-9]/g, '') : Date.now();
 let docId = `${dt}_${st.replace(/[^A-Z0-9]/g, '_')}_${safeCNo}`;
@@ -9051,7 +9514,7 @@ await bulkPushStationSummaryToSheet(D.stSum);
     let batchCount = 0;
 
     for (let c of missingChallans) {
-        let dt = c.dt || new Date().toISOString().split('T')[0];
+        let dt = c.dt || getISTDate();
         let st = String(c.st || 'UNKNOWN').trim().toUpperCase();
         let cNo = String(c.cNo || '').trim().toUpperCase();
         let safeCNo = cNo.replace(/[^A-Z0-9]/g, '') || Date.now();
@@ -9244,7 +9707,7 @@ function genCbChallanHTML() {
     let showHisaab = calc.showHisaab !== undefined ? calc.showHisaab : true;
     let isCrossingSt = !!calc.showPaltiCol;
 
-    let dt = v('cbDt') || new Date().toISOString().split('T')[0];
+    let dt = v('cbDt') || getISTDate();
     let st = calc.st && calc.st !== 'ALL' ? calc.st : (v('cbSt') === 'ALL' ? 'ALL STATIONS' : v('cbSt'));
     let hdr = window.cbAutoHeader || {};
     let cNo = hdr.cNo || ('HISAAB-' + dt.slice(5));
@@ -9362,7 +9825,7 @@ function printCbChallan(act) {
 // ==========================================
 
 function openStationWiseMilanDashboard() {
-    let dt = v('cbDt') || new Date().toISOString().split('T')[0];
+    let dt = v('cbDt') || getISTDate();
     let list = window.cbCurrentBilties || [];
     
     if (list.length === 0) {
@@ -9648,7 +10111,7 @@ function sOxMode(mode) {
 }
 
 function svOx() {
-    let dt = v('oxDt') || new Date().toISOString().split('T')[0];
+    let dt = v('oxDt') || getISTDate();
     let ty = v('oxTy') || 'EXPENSE';
     let mode = v('oxMode') || 'CASH';
     let cat = toTitleCase(v('oxCat'));
@@ -9706,7 +10169,7 @@ function delOxEntry(id) {
 }
 
 function rOx() {
-    if (g('oxDt') && !v('oxDt')) sV('oxDt', new Date().toISOString().split('T')[0]);
+    if (g('oxDt') && !v('oxDt')) sV('oxDt', getISTDate());
     renderOxMasterUI();
 
     let dt = v('oxDt');
@@ -10060,7 +10523,7 @@ if(typeof db !== 'undefined') {
 window.isAlarmSnoozed = false;
 
 function evaluateTasks() {
-    var todayStr = new Date().toISOString().split('T')[0];
+    var todayStr = getISTDate();
     var now = new Date();
     var currentMinutes = now.getHours() * 60 + now.getMinutes();
     
@@ -10142,7 +10605,7 @@ function evaluateTasks() {
 }
 
 function markTaskDone(id) {
-    var today = new Date().toISOString().split('T')[0];
+    var today = getISTDate();
     try { 
         db.collection('tasks').doc(id).update({ lastDoneDate: today }); 
         if(typeof shTst !== 'undefined') shTst("✅ Task Completed!");
@@ -10511,7 +10974,7 @@ function markRG() {
         
         let b = doc.data();
         let rgCount = (b.rgCount || 0) + 1;
-        let rgDate = new Date().toISOString().split('T')[0];
+        let rgDate = getISTDate();
         let trackingMsg = `⚠️ Delivery Attempt Failed / Returned to Hub. Reason: ${reason}`;
 
         let updatePayload = {
@@ -10656,7 +11119,7 @@ window.runOutageTimeFilter = function() {
     if(window.isOutageFiltering) return;
     window.isOutageFiltering = true;
 
-    let todayStr = new Date().toISOString().split('T')[0];
+    let todayStr = getISTDate();
     let todaysList = (D.b || []).filter(b => b.dt === todayStr);
 
     let fromMin = timeInputToMinutes(v('outageTimeFrom'));
@@ -11051,7 +11514,7 @@ function settleLumpParty(partyName) {
     if (!payMode) return;
     payMode = payMode.trim().toUpperCase();
 
-    let todayStr = new Date().toISOString().split('T')[0];
+    let todayStr = getISTDate();
     let batch = db.batch();
     targetBills.forEach(b => {
         b.lumpSettled = true;
@@ -12441,7 +12904,7 @@ window.setUlcEntryMode = function(mode) {
     if (document.getElementById('ulcBiltyFormWrap')) document.getElementById('ulcBiltyFormWrap').style.display = isBilty ? 'block' : 'none';
 
     if (isBilty) {
-        sV('ubDt', v('ulcDt') || new Date().toISOString().split('T')[0]);
+        sV('ubDt', v('ulcDt') || getISTDate());
         sV('ubFs', v('ulcFrom') || 'Bilaspur');
         sV('ubVh', v('ulcVh') || '');
         if (v('ulcDest') && !v('ubTs')) sV('ubTs', v('ulcDest'));
@@ -13036,7 +13499,7 @@ window._ymtReturnFocusId = (role === 'sender') ? 'sN' : 'rN';
         cur.name = name;
         cur.bal = Math.round(((Number(cur.bal) || 0) + delta) * 100) / 100;
         if (isMiddleMan) cur.via = senderRef;
-        cur.dt = new Date().toISOString().split('T')[0];
+        cur.dt = getISTDate();
 
         window.sskmData[key] = cur;
         _saveSSKMStorage();
@@ -13056,7 +13519,7 @@ window._ymtReturnFocusId = (role === 'sender') ? 'sN' : 'rN';
         if (!confirm(`"${rec.name}" ka hisaab barabar karke ✅ Good kar dein?`)) return;
 
         rec.bal = 0;
-        rec.dt = new Date().toISOString().split('T')[0];
+        rec.dt = getISTDate();
         window.sskmData[key] = rec;
         _saveSSKMStorage();
         updateSSKMStatusUI();
@@ -15604,7 +16067,7 @@ function openQuickOxModal() {
     if (g('qOxCatL')) g('qOxCatL').innerHTML = [...list, ...workers].map(c => `<option value="${c}">`).join('');
 
     // Aaj ka OPEX summary
-    let today = v('bDt') || new Date().toISOString().split('T')[0];
+    let today = v('bDt') || getISTDate();
     let cExp = 0, uExp = 0;
     (D.ox || []).filter(x => x.dt === today && String(x.ty || x.type || 'EXPENSE').toUpperCase() !== 'INCOME').forEach(x => {
         let a = parseFloat(x.amt || x.amount) || 0;
@@ -15647,7 +16110,7 @@ function setQOxMode(md) {
 }
 
 function saveQuickOx() {
-    let dt = v('bDt') || new Date().toISOString().split('T')[0];
+    let dt = v('bDt') || getISTDate();
     let ty = v('qOxTy') || 'EXPENSE';
     let mode = v('qOxMode') || 'CASH';
     let cat = typeof toTitleCase === 'function' ? toTitleCase(v('qOxCat')) : v('qOxCat');
@@ -15872,16 +16335,23 @@ document.addEventListener('keydown', function(e) {
     wrapSwitchWindow();
     window.addEventListener('load', wrapSwitchWindow);
 
-    // Watch modals opening so Android/iOS Back closes modal instead of app
+// Lightweight modal watcher (Zero Reflow / Zero Lag)
     let lastModalState = false;
-    new MutationObserver(() => {
+    const modalObs = new MutationObserver(() => {
         if (!isMobileView()) return;
-        let openNow = !!getTopOpenModal();
+        let openNow = MODAL_IDS.some(id => {
+            let el = document.getElementById(id);
+            return el && el.style.display && el.style.display !== 'none';
+        });
         if (openNow && !lastModalState) {
             try { history.pushState({ ymtModal: true }, ''); } catch (e) {}
         }
         lastModalState = openNow;
-    }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['style', 'class'] });
+    });
+    MODAL_IDS.forEach(id => {
+        let el = document.getElementById(id);
+        if (el) modalObs.observe(el, { attributes: true, attributeFilter: ['style'] });
+    });
 
     // 3️⃣ Core Back Handler (Android Gesture + iPhone Swipe + Hardware Back)
     function handleAppBack() {
@@ -15998,5 +16468,268 @@ document.addEventListener('keydown', function(e) {
 })();
 </script>
 <!-- ================= /PHASE 2 MOBILE SHELL ================= -->
+
+<!-- ================= 🖨️ ZERO-CLICK USB AUTO-PRINT ENGINE (PHONE -> COUNTER PC) ================= -->
+<style>
+#ymtPcPrintBtn {
+    display: none;
+    background: #10b981;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 16px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#ymtPcPrintBtn.off {
+    background: #475569;
+    color: #cbd5e1;
+}
+@media (max-width: 768px) {
+    #ymtPcPrintBtn { display: inline-flex; align-items: center; gap: 3px; }
+}
+#ymtPrintStationUI {
+    position: fixed;
+    inset: 0;
+    background: #020617;
+    color: #f8fafc;
+    z-index: 99990;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+.pm #ymtPrintStationUI, .pm #ymtPcPrintBtn { display: none !important; }
+</style>
+
+<script>
+(function initZeroClickAutoPrint() {
+    const isPrintStation = new URLSearchParams(window.location.search).get('printstation') === '1';
+    const isMobile = () => window.innerWidth <= 768;
+
+    // Default: Mobile par PC Auto-Print ON, Desktop par OFF (taaki normal desktop print waisa hi chale)
+    function isRemotePrintEnabled() {
+        let saved = localStorage.getItem('YMT_PC_AUTO_PRINT');
+        if (saved === null) return isMobile();
+        return saved === '1';
+    }
+
+    // 1️⃣ MOBILE / SENDER SIDE: Header mein 1-Tap ON/OFF Toggle + Print Hook
+    if (!isPrintStation) {
+        function injectHeaderToggle() {
+            let hdrRight = document.querySelector('.hdr > div:last-child');
+            if (!hdrRight || document.getElementById('ymtPcPrintBtn')) return;
+            let btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'ymtPcPrintBtn';
+            const syncBtn = () => {
+                let on = isRemotePrintEnabled();
+                btn.className = on ? '' : 'off';
+                btn.innerText = on ? '🖨️ PC: ON' : '🖨️ PC: OFF';
+            };
+            btn.onclick = () => {
+                let next = !isRemotePrintEnabled();
+                localStorage.setItem('YMT_PC_AUTO_PRINT', next ? '1' : '0');
+                syncBtn();
+                if (typeof tst === 'function') tst(next ? '🖨️ Counter PC Auto-Print ON' : '📱 Local Phone Print ON');
+            };
+            syncBtn();
+            hdrRight.insertBefore(btn, hdrRight.firstChild);
+        }
+
+        function sendToCounterPC(htmlContent, origFn, origArgs) {
+            if (!navigator.onLine || !htmlContent || htmlContent.length > 900000) {
+                return origFn.apply(window, origArgs);
+            }
+            let jobId = 'PRT_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+            let staff = (auth && auth.currentUser && auth.currentUser.email)
+                ? auth.currentUser.email.split('@')[0]
+                : 'Mobile';
+
+            if (typeof tst === 'function') tst('🖨️ Counter PC par print bhej rahe hain...');
+
+            db.collection('print_queue').doc(jobId).set({
+                id: jobId,
+                html: htmlContent,
+                status: 'pending',
+                from: staff,
+                createdAt: Date.now()
+            }).then(() => {
+                if (typeof tst === 'function') tst('✅ Counter PC Printer par bhej diya!');
+            }).catch(err => {
+                console.warn('Remote Print Error:', err);
+                origFn.apply(window, origArgs);
+            });
+        }
+
+        function hookPrintFunctions() {
+            ['pPrt', 'performPrint'].forEach(fnName => {
+                if (typeof window[fnName] === 'function' && !window[fnName]._ymtRemoteWrapped) {
+                    const orig = window[fnName];
+                    window[fnName] = function (htmlContent) {
+                        if (isMobile() && isRemotePrintEnabled()) {
+                            return sendToCounterPC(htmlContent, orig, arguments);
+                        }
+                        return orig.apply(this, arguments);
+                    };
+                    window[fnName]._ymtRemoteWrapped = true;
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            injectHeaderToggle();
+            hookPrintFunctions();
+        });
+        window.addEventListener('load', () => {
+            injectHeaderToggle();
+            hookPrintFunctions();
+        });
+        setTimeout(() => { injectHeaderToggle(); hookPrintFunctions(); }, 600);
+        return;
+    }
+
+    // 2️⃣ COUNTER PC SIDE (?printstation=1): Live Queue Listener + Silent USB Print
+    let jobQueue = [];
+    let isPrintingNow = false;
+    let seenJobs = new Set();
+    let totalPrinted = 0;
+
+    function mountPrintStationUI() {
+        if (document.getElementById('ymtPrintStationUI')) return;
+        let div = document.createElement('div');
+        div.id = 'ymtPrintStationUI';
+        div.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0d9488;padding-bottom:12px;margin-bottom:16px;">
+                <div>
+                    <div style="font-size:20px;font-weight:900;color:#2dd4bf;">🖨️ YMT COUNTER AUTO-PRINT STATION</div>
+                    <div style="font-size:12px;color:#94a3b8;margin-top:3px;">USB Printer Ready • Phone se Print dabate hi yahan 1 second mein parchi niklegi</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <span id="psStatusPill" style="background:#064e3b;color:#34d399;border:1px solid #10b981;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;">🟢 Listening Live</span>
+                    <button type="button" class="btn b-i" style="width:auto;padding:8px 14px;" onclick="testCounterUsbPrint()">🧪 Test Print</button>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+                <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:center;">
+                    <div style="font-size:11px;color:#94a3b8;font-weight:700;">TODAY PRINTED</div>
+                    <div id="psCount" style="font-size:28px;font-weight:900;color:#34d399;margin-top:4px;">0</div>
+                </div>
+                <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:center;">
+                    <div style="font-size:11px;color:#94a3b8;font-weight:700;">IN QUEUE</div>
+                    <div id="psQueueLen" style="font-size:28px;font-weight:900;color:#fbbf24;margin-top:4px;">0</div>
+                </div>
+                <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:center;">
+                    <div style="font-size:11px;color:#94a3b8;font-weight:700;">LAST PRINT</div>
+                    <div id="psLastTime" style="font-size:18px;font-weight:800;color:#38bdf8;margin-top:10px;">Waiting...</div>
+                </div>
+            </div>
+            <div style="flex:1;background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow-y:auto;">
+                <div style="font-size:12px;font-weight:800;color:#cbd5e1;margin-bottom:8px;">📋 Live Print Log</div>
+                <div id="psLogList" style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+                    <div style="color:#64748b;">Abhi koi print command nahi aayi hai...</div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(div);
+    }
+
+    function addPsLog(msg, color) {
+        let box = document.getElementById('psLogList');
+        if (!box) return;
+        if (box.innerText.includes('Abhi koi print command')) box.innerHTML = '';
+        let row = document.createElement('div');
+        row.style.cssText = `background:#1e293b;padding:8px 10px;border-radius:6px;border-left:4px solid ${color || '#10b981'};display:flex;justify-content:space-between;`;
+        let tm = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        row.innerHTML = `<span>${msg}</span><span style="color:#94a3b8;font-size:11px;">${tm}</span>`;
+        box.prepend(row);
+    }
+
+    function processNextPrintJob() {
+        let qEl = document.getElementById('psQueueLen');
+        if (qEl) qEl.innerText = jobQueue.length;
+        if (isPrintingNow || jobQueue.length === 0) return;
+
+        isPrintingNow = true;
+        let job = jobQueue.shift();
+        if (qEl) qEl.innerText = jobQueue.length;
+
+        // Turant Firestore mein 'printed' mark karo taaki double print na ho
+        if (job.id && job.id !== 'TEST') {
+            db.collection('print_queue').doc(job.id).update({
+                status: 'printed',
+                printedAt: Date.now()
+            }).then(() => {
+                // 30 second baad document delete kar do (Firebase storage clean rahega)
+                setTimeout(() => {
+                    db.collection('print_queue').doc(job.id).delete().catch(() => {});
+                }, 30000);
+            }).catch(() => {});
+        }
+
+        let prtEl = document.getElementById('prt');
+        if (!prtEl) { isPrintingNow = false; return; }
+
+        prtEl.innerHTML = job.html;
+        document.body.classList.add('pm');
+
+        setTimeout(() => {
+            window.print();
+            totalPrinted++;
+            if (document.getElementById('psCount')) document.getElementById('psCount').innerText = totalPrinted;
+            if (document.getElementById('psLastTime')) {
+                document.getElementById('psLastTime').innerText = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            }
+            addPsLog(`✅ Printed (${job.from || 'Mobile'}) — Job ${job.id}`, '#10b981');
+
+            setTimeout(() => {
+                document.body.classList.remove('pm');
+                prtEl.innerHTML = '';
+                isPrintingNow = false;
+                processNextPrintJob();
+            }, 900);
+        }, 250);
+    }
+
+    window.testCounterUsbPrint = function () {
+        jobQueue.push({
+            id: 'TEST',
+            from: 'Counter PC',
+            html: `<div style="font-family:Arial;text-align:center;padding:30px;border:2px solid #000;"><h2>✅ YMT AUTO-PRINT OK</h2><p>USB Printer Connected Successfully</p><p>${new Date().toLocaleString('en-IN')}</p></div>`
+        });
+        processNextPrintJob();
+    };
+
+    auth.onAuthStateChanged(user => {
+        if (!user) return;
+        mountPrintStationUI();
+        let bootCutoff = Date.now() - (5 * 60 * 1000); // 5 min se purane pending jobs ignore
+
+        db.collection('print_queue')
+            .where('status', '==', 'pending')
+            .onSnapshot(snap => {
+                snap.forEach(doc => {
+                    let d = doc.data();
+                    let id = d.id || doc.id;
+                    if (!d || !d.html || seenJobs.has(id)) return;
+                    if (d.createdAt && d.createdAt < bootCutoff) {
+                        db.collection('print_queue').doc(id).delete().catch(() => {});
+                        return;
+                    }
+                    seenJobs.add(id);
+                    jobQueue.push({ id, html: d.html, from: d.from || 'Mobile' });
+                    addPsLog(`📥 New Print Received from ${d.from || 'Mobile'}`, '#38bdf8');
+                });
+                processNextPrintJob();
+            }, err => {
+                addPsLog(`⚠️ Sync Error: ${err.message}`, '#f43f5e');
+            });
+    });
+})();
+</script>
+<!-- ================= /ZERO-CLICK USB AUTO-PRINT ENGINE ================= -->
 </body>
 </html>
